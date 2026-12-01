@@ -325,7 +325,6 @@
 </head>
 <body>
 
-<!-- Persistent Notification Banner (stays until "Done" is clicked) -->
 <div id="due-alert-banner" class="alert-banner">
     <div>
         <div class="alert-title">🔔 Reminder Notification</div>
@@ -339,13 +338,11 @@
     <h2 id="today-header">Loading...</h2>
     <div id="schedule-container"></div>
 
-    <!-- Buttons: Timetable (Sem-5) opens image modal, Syllabus (Sem-6) opens PDF -->
     <div class="action-buttons">
         <button type="button" class="btn btn-primary" onclick="openTimetableModal()">Timetable (Sem-5)</button>
         <a href="syllabus-sem-6.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Syllabus (Sem-6)</a>
     </div>
 
-    <!-- Local Reminder Box (works while website is open) -->
     <div class="reminder-box">
         <h3>🔔 Reminder Box (Live Website)</h3>
         <div class="reminder-form">
@@ -365,7 +362,6 @@
     <div class="footer-note">TS Chanakya Naval Academy Timetable</div>
 </div>
 
-<!-- Timetable Image Modal -->
 <div id="timetable-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
     <div class="modal-box">
         <div class="modal-header">
@@ -465,7 +461,6 @@
         }
     }
 
-    // Local Reminder System (runs while website tab is open)
     const STORAGE_KEY = "bsc_vb_reminders_v1";
     let reminders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     let editingId = null;
@@ -476,7 +471,6 @@
             Notification.requestPermission().catch(() => {});
         }
     }
-    requestNotificationPerm();
 
     function saveToStorage() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
