@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>B.Sc. V-B Bravo Timetable</title>
+
+    <!-- start webpushr code -->
+    <script>(function(w,d, s, id) {if(typeof(w.webpushr)!=='undefined') return;w.webpushr=w.webpushr||function(){(w.webpushr.q=w.webpushr.q||[]).push(arguments)};var js, fjs = d.getElementsByTagName(s)[0];js = d.createElement(s); js.id = id;js.async=1;js.src = "https://cdn.webpushr.com/app.min.js";fjs.parentNode.appendChild(js);}(window,document, 'script', 'webpushr-jssdk'));webpushr('setup',{'key':'BNHt-2Ut9jjDzNfeteOt3sY9rLGjfYRjchMDn8KTkjxXwkIn10WQU3i7EL6JKECYtk5BAkh_Y5IrVz3hPCOXfZ8' });</script>
+    <!-- end webpushr code -->
+
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -101,6 +106,9 @@
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-sizing: border-box;
             transition: opacity 0.2s, transform 0.1s;
         }
         .btn:active {
@@ -124,7 +132,7 @@
             color: #4a5568;
         }
 
-        /* Modals */
+        /* Timetable Modal */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -177,71 +185,6 @@
             width: 100%;
             height: auto;
             border-radius: 8px;
-            display: block;
-        }
-
-        /* Collapsible Subject Boxes inside Sem-6 Syllabus */
-        .collapsible-card {
-            border: 1px solid #cbd5e0;
-            border-radius: 9px;
-            margin-bottom: 10px;
-            overflow: hidden;
-            background: #f8fafc;
-        }
-        .collapsible-header {
-            width: 100%;
-            background: #edf2f7;
-            color: #1a365d;
-            border: none;
-            padding: 12px 14px;
-            text-align: left;
-            font-size: 0.96rem;
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-        }
-        .collapsible-header:hover {
-            background: #e2e8f0;
-        }
-        .collapsible-arrow {
-            font-size: 0.85rem;
-            transition: transform 0.2s;
-        }
-        .collapsible-card.open .collapsible-arrow {
-            transform: rotate(180deg);
-        }
-        .collapsible-body {
-            display: none;
-            padding: 12px;
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
-        }
-        .collapsible-card.open .collapsible-body {
-            display: block;
-        }
-        .syllabus-img-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .syllabus-img-item {
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 8px;
-            background: #f8fafc;
-        }
-        .syllabus-img-label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #4a5568;
-            margin-bottom: 6px;
-        }
-        .syllabus-img-item img {
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
             display: block;
         }
 
@@ -329,7 +272,7 @@
             color: #742a2a;
         }
 
-        /* Persistent Due Notification Banner */
+        /* Persistent Due Notification Banner (stays until "Done" is clicked) */
         .alert-banner {
             display: none;
             position: fixed;
@@ -347,14 +290,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            animation: pulseAlert 1.5s infinite;
         }
         .alert-banner.active {
             display: flex;
-        }
-        @keyframes pulseAlert {
-            0%, 100% { box-shadow: 0 8px 25px rgba(155, 44, 44, 0.45); }
-            50% { box-shadow: 0 8px 32px rgba(229, 62, 62, 0.85); }
         }
         .alert-title {
             font-weight: 700;
@@ -390,7 +328,7 @@
 <!-- Persistent Notification Banner (stays until "Done" is clicked) -->
 <div id="due-alert-banner" class="alert-banner">
     <div>
-        <div class="alert-title">⏰ Reminder Alert!</div>
+        <div class="alert-title">🔔 Reminder Notification</div>
         <div id="due-alert-text" class="alert-desc"></div>
     </div>
     <button id="mark-done-btn" class="btn-done" onclick="markCurrentReminderDone()">Done</button>
@@ -401,15 +339,15 @@
     <h2 id="today-header">Loading...</h2>
     <div id="schedule-container"></div>
 
-    <!-- Buttons for Timetable (Sem-5) & Syllabus (Sem-6) -->
+    <!-- Buttons: Timetable (Sem-5) opens image modal, Syllabus (Sem-6) opens PDF -->
     <div class="action-buttons">
-        <button class="btn btn-primary" onclick="openModal('timetable-modal')">Timetable (Sem-5)</button>
-        <button class="btn btn-secondary" onclick="openModal('syllabus-modal')">Syllabus (Sem-6)</button>
+        <button type="button" class="btn btn-primary" onclick="openTimetableModal()">Timetable (Sem-5)</button>
+        <a href="syllabus-sem-6.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Syllabus (Sem-6)</a>
     </div>
 
-    <!-- Reminder Box -->
+    <!-- Local Reminder Box (works while website is open) -->
     <div class="reminder-box">
-        <h3>🔔 Reminder Box</h3>
+        <h3>🔔 Reminder Box (Live Website)</h3>
         <div class="reminder-form">
             <input type="text" id="reminder-title" class="reminder-input" placeholder="Reminder note (e.g., Assignment / Class)...">
             <div class="reminder-row">
@@ -417,8 +355,8 @@
                 <input type="time" id="reminder-time" class="reminder-input">
             </div>
             <div class="reminder-form-actions">
-                <button id="save-reminder-btn" class="btn btn-save" onclick="saveReminder()">Add Reminder</button>
-                <button id="cancel-edit-btn" class="btn btn-cancel" style="display: none;" onclick="cancelEdit()">Cancel</button>
+                <button id="save-reminder-btn" type="button" class="btn btn-save" onclick="saveReminder()">Add Reminder</button>
+                <button id="cancel-edit-btn" type="button" class="btn btn-cancel" style="display: none;" onclick="cancelEdit()">Cancel</button>
             </div>
         </div>
         <div id="reminder-list" class="reminder-list"></div>
@@ -428,24 +366,13 @@
 </div>
 
 <!-- Timetable Image Modal -->
-<div id="timetable-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'timetable-modal')">
+<div id="timetable-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
     <div class="modal-box">
         <div class="modal-header">
             <div class="modal-title">Timetable (Sem-5) — Full View</div>
-            <button class="close-btn" onclick="closeModal('timetable-modal')">×</button>
+            <button type="button" class="close-btn" onclick="closeTimetableModal()">×</button>
         </div>
         <img src="IMG-20261128-WA0019(1).jpg" alt="Timetable Sem-5" class="modal-img">
-    </div>
-</div>
-
-<!-- Syllabus (Sem-6) Collapsible Subject Modal -->
-<div id="syllabus-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'syllabus-modal')">
-    <div class="modal-box">
-        <div class="modal-header">
-            <div class="modal-title">Syllabus (Sem-6) — Subject Wise</div>
-            <button class="close-btn" onclick="closeModal('syllabus-modal')">×</button>
-        </div>
-        <div id="syllabus-accordion-container"></div>
     </div>
 </div>
 
@@ -504,33 +431,6 @@
         ]
     };
 
-    // Yahan har subject ka naam aur uske 2-3 syllabus image filenames daalein
-    const sem6SyllabusData = [
-        {
-            subject: "Subject 1 (Edit Name)",
-            images: [
-                "sem6-s1-p1.jpg",
-                "sem6-s1-p2.jpg",
-                "sem6-s1-p3.jpg"
-            ]
-        },
-        {
-            subject: "Subject 2 (Edit Name)",
-            images: [
-                "sem6-s2-p1.jpg",
-                "sem6-s2-p2.jpg"
-            ]
-        },
-        {
-            subject: "Subject 3 (Edit Name)",
-            images: [
-                "sem6-s3-p1.jpg",
-                "sem6-s3-p2.jpg",
-                "sem6-s3-p3.jpg"
-            ]
-        }
-    ];
-
     const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const todayName = days[new Date().getDay()];
     document.getElementById("today-header").innerText = todayName;
@@ -553,63 +453,30 @@
         container.appendChild(card);
     });
 
-    // Render Sem-6 Collapsible Syllabus Boxes
-    function renderSyllabusAccordion() {
-        const accContainer = document.getElementById("syllabus-accordion-container");
-        accContainer.innerHTML = "";
-
-        sem6SyllabusData.forEach((subj, idx) => {
-            const card = document.createElement("div");
-            card.className = "collapsible-card";
-
-            const imgsHtml = subj.images.map((src, i) => `
-                <div class="syllabus-img-item">
-                    <div class="syllabus-img-label">Page ${i + 1} (${escapeHtml(src)})</div>
-                    <img src="${escapeHtml(src)}" alt="${escapeHtml(subj.subject)} Page ${i + 1}">
-                </div>
-            `).join("");
-
-            card.innerHTML = `
-                <button type="button" class="collapsible-header" onclick="toggleCollapsible(this)">
-                    <span>${escapeHtml(subj.subject)} (${subj.images.length} Pics)</span>
-                    <span class="collapsible-arrow">▼</span>
-                </button>
-                <div class="collapsible-body">
-                    <div class="syllabus-img-grid">${imgsHtml}</div>
-                </div>
-            `;
-            accContainer.appendChild(card);
-        });
+    function openTimetableModal() {
+        document.getElementById("timetable-modal").classList.add("active");
     }
-
-    function toggleCollapsible(btn) {
-        const card = btn.parentElement;
-        card.classList.toggle("open");
+    function closeTimetableModal() {
+        document.getElementById("timetable-modal").classList.remove("active");
     }
-
-    // Modal controls
-    function openModal(id) {
-        document.getElementById(id).classList.add("active");
-    }
-    function closeModal(id) {
-        document.getElementById(id).classList.remove("active");
-    }
-    function closeModalOnBackdrop(event, id) {
-        if (event.target.id === id) {
-            closeModal(id);
+    function closeModalOnBackdrop(event) {
+        if (event.target.id === "timetable-modal") {
+            closeTimetableModal();
         }
     }
 
-    // Reminder System
+    // Local Reminder System (runs while website tab is open)
     const STORAGE_KEY = "bsc_vb_reminders_v1";
     let reminders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     let editingId = null;
     let activeDueId = null;
-    let beepInterval = null;
 
-    if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
+    function requestNotificationPerm() {
+        if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission().catch(() => {});
+        }
     }
+    requestNotificationPerm();
 
     function saveToStorage() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
@@ -632,6 +499,7 @@
     }
 
     function saveReminder() {
+        requestNotificationPerm();
         const titleInput = document.getElementById("reminder-title");
         const dateInput = document.getElementById("reminder-date");
         const timeInput = document.getElementById("reminder-time");
@@ -702,7 +570,6 @@
         if (activeDueId === id) {
             activeDueId = null;
             document.getElementById("due-alert-banner").classList.remove("active");
-            stopAlertSound();
         }
         if (editingId === id) {
             cancelEdit();
@@ -717,7 +584,6 @@
         reminders = reminders.map(r => r.id === activeDueId ? { ...r, completed: true } : r);
         activeDueId = null;
         document.getElementById("due-alert-banner").classList.remove("active");
-        stopAlertSound();
         saveToStorage();
         renderReminders();
         checkReminders();
@@ -728,47 +594,19 @@
         if (activeDueId === id) {
             activeDueId = null;
             document.getElementById("due-alert-banner").classList.remove("active");
-            stopAlertSound();
         }
         saveToStorage();
         renderReminders();
         checkReminders();
     }
 
-    function playBeep() {
-        try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            const ctx = new AudioCtx();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(880, ctx.currentTime);
-            gain.gain.setValueAtTime(0.08, ctx.currentTime);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.25);
-        } catch (e) {}
-    }
-
-    function startAlertSound() {
-        if (beepInterval) return;
-        playBeep();
-        beepInterval = setInterval(playBeep, 4000);
-    }
-
-    function stopAlertSound() {
-        if (beepInterval) {
-            clearInterval(beepInterval);
-            beepInterval = null;
-        }
-    }
-
-    function sendSystemNotification(item) {
+    function sendLocalNotification(item) {
         if ("Notification" in window && Notification.permission === "granted") {
             try {
                 new Notification("Reminder Due — Click Done on Website", {
                     body: `${item.title} (${item.date} ${item.time})`,
+                    tag: item.id,
+                    renotify: true,
                     requireInteraction: true
                 });
             } catch (e) {}
@@ -776,6 +614,8 @@
     }
 
     function checkReminders() {
+        if (document.hidden) return;
+
         const now = Date.now();
         const dueItem = reminders.find(r => !r.completed && now >= r.targetTimestamp);
 
@@ -784,17 +624,15 @@
             document.getElementById("due-alert-text").innerText =
                 `${dueItem.title} (${dueItem.date} ${dueItem.time}) — Website par "Done" dabayein.`;
             document.getElementById("due-alert-banner").classList.add("active");
-            startAlertSound();
 
             if (!dueItem.triggered) {
                 dueItem.triggered = true;
                 saveToStorage();
-                sendSystemNotification(dueItem);
+                sendLocalNotification(dueItem);
             }
         } else {
             activeDueId = null;
             document.getElementById("due-alert-banner").classList.remove("active");
-            stopAlertSound();
         }
     }
 
@@ -816,7 +654,7 @@
             div.className = `reminder-item ${isDue ? "due" : ""}`;
             div.innerHTML = `
                 <div>
-                    <div class="reminder-text">${isDue ? "🚨 " : ""}${escapeHtml(item.title)}</div>
+                    <div class="reminder-text">${isDue ? "🔔 " : ""}${escapeHtml(item.title)}</div>
                     <div class="reminder-time">${item.date} at ${item.time} ${isDue ? "• DUE (Click Done)" : ""}</div>
                 </div>
                 <div class="reminder-item-btns">
@@ -837,14 +675,20 @@
             .replace(/"/g, "&quot;");
     }
 
-    renderSyllabusAccordion();
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            checkReminders();
+            renderReminders();
+        }
+    });
+
     setDefaultDateTime();
     renderReminders();
     checkReminders();
     setInterval(() => {
         checkReminders();
         renderReminders();
-    }, 5000);
+    }, 4000);
 </script>
 
 </body>
